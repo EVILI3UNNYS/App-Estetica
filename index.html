@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Estética Pro</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="header-title">CAJA</header>
+
+<main class="container">
+    <section id="view-caja" class="view active">
+        <div class="grid-servicios">
+            <button class="btn-servicio" onclick="cobrar('Pedicura', '🦶')"><span>🦶</span>Pedicura</button>
+            <button class="btn-servicio" onclick="cobrar('Uñas', '💅')"><span>💅</span>Uñas</button>
+            <button class="btn-servicio" onclick="cobrar('Gelish', '✨')"><span>✨</span>Gelish</button>
+            <button class="btn-servicio" onclick="cobrar('Planchado', '💇‍♀️')"><span>💇‍♀️</span>Planchado</button>
+            <button class="btn-servicio" onclick="cobrar('Tinte', '🎨')"><span>🎨</span>Tinte</button>
+            <button class="btn-servicio" onclick="cobrar('Pestañas', '👁️')"><span>👁️</span>Pestañas</button>
+        </div>
+        <div class="card">
+            <h3>Ventas de Hoy</h3>
+            <div id="lista-ventas"></div>
+            <div class="total-hoy" id="total-hoy">$0.00</div>
+            <button class="btn-main accent" onclick="cerrarCaja()">Cerrar Día</button>
+        </div>
+    </section>
+
+    <section id="view-inventario" class="view">
+        <div class="card">
+            <h3>Gestión de Stock</h3>
+            <input type="text" id="inv-nombre" placeholder="Nombre del producto">
+            <input type="number" id="inv-cantidad" placeholder="Cantidad inicial">
+            <button class="btn-main" onclick="agregarInventario()">Registrar</button>
+        </div>
+        <div class="search-container">
+            <input type="text" id="search-stock" placeholder="🔍 Buscar producto..." onkeyup="filterStock()">
+        </div>
+        <div id="lista-inventario"></div>
+    </section>
+
+    <section id="view-clientas" class="view">
+        <div class="card">
+            <h3>Ficha de Clienta</h3>
+            <input type="text" id="cli-nombre" placeholder="Nombre completo">
+            <textarea id="cli-notas" placeholder="Notas..." rows="3"></textarea>
+            <button class="btn-main" onclick="guardarClienta()">Guardar</button>
+        </div>
+        <div id="lista-clientas" class="mt-20"></div>
+    </section>
+
+    <section id="view-metricas" class="view">
+        <h3>Historial de Cierres</h3>
+        <div id="registro-historico"></div>
+    </section>
+</main>
+
+<nav class="tab-bar">
+    <button class="nav-item active" onclick="navegar('caja', this)"><span>💰</span><span>Caja</span></button>
+    <button class="nav-item" onclick="navegar('inventario', this)"><span>📦</span><span>Stock</span></button>
+    <button class="nav-item" onclick="navegar('clientas', this)"><span>👤</span><span>Clientas</span></button>
+    <button class="nav-item" onclick="navegar('metricas', this)"><span>📜</span><span>Historial</span></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
